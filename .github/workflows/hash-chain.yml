@@ -1,0 +1,25 @@
+name: hash-chain
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Compute hash ce154e83
+        run: |
+          SECRET="${{ secrets.MY_SECRET }}"
+          VERIFY=$(echo -n "${SECRET}github-verified" | sha256sum | cut -c1-10)
+          echo "$VERIFY" > verify.txt
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: verify-hash-ce154e83
+          path: verify.txt
